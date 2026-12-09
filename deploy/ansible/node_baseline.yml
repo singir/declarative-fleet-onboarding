@@ -1,0 +1,13 @@
+---
+- name: Converge baseline fleet node
+  hosts: all
+  become: true
+  tasks:
+    - name: Ensure UFW is enabled with default deny incoming
+      community.general.ufw:
+        state: enabled
+        policy: deny
+        direction: incoming
+    - name: Update CA certificates after internal Root CA install
+      ansible.builtin.command: update-ca-certificates
+      changed_when: false
