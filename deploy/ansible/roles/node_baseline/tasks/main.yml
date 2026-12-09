@@ -1,0 +1,19 @@
+---
+- name: Enable UFW with default deny incoming
+  community.general.ufw:
+    state: enabled
+    policy: deny
+    direction: incoming
+
+- name: Harden kernel network parameters
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    state: present
+  loop:
+    - { key: "net.ipv4.conf.all.rp_filter", value: "1" }
+    - { key: "net.ipv4.tcp_syncookies", value: "1" }
+
+- name: Refresh system CA trust store
+  ansible.builtin.command: update-ca-certificates
+  changed_when: false
