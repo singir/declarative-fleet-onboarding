@@ -1,4 +1,10 @@
 ---
+- name: Allow SSH (TCP/22) before enabling UFW default deny
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+
 - name: Enable UFW with default deny incoming
   community.general.ufw:
     state: enabled
